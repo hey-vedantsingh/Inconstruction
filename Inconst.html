@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KINDHub | Website in Construction</title>
+  <style>
+    :root {
+      --black: #080808;
+      --white: #ffffff;
+      --ink: #161616;
+      --soft: #f4f4f4;
+      --line: #d8d8d8;
+      --gold: #f5cf55;
+      --blue: #7dd3ff;
+      --violet: #b78cff;
+      --shadow: rgba(0, 0, 0, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--black);
+      background:
+        radial-gradient(circle at 80% 18%, rgba(245, 207, 85, 0.18), transparent 24rem),
+        radial-gradient(circle at 19% 80%, rgba(125, 211, 255, 0.16), transparent 22rem),
+        var(--white);
+      overflow-x: hidden;
+    }
+
+    .stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(20rem, 1.05fr);
+      align-items: center;
+      gap: clamp(2rem, 5vw, 5rem);
+      width: min(1180px, calc(100% - 40px));
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: clamp(2rem, 5vw, 5rem) 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 2.3rem;
+      height: 2.3rem;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--black);
+      border-radius: 50%;
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      letter-spacing: 0;
+    }
+
+    .copy {
+      position: relative;
+      z-index: 4;
+    }
+
+    h1 {
+      max-width: 11ch;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.4rem, 7vw, 6.5rem);
+      line-height: 0.88;
+      letter-spacing: 0;
+      font-weight: 900;
+    }
+
+    .subtitle {
+      max-width: 35rem;
+      margin-top: 1.6rem;
+      color: #292929;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      line-height: 1.65;
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 2rem;
+    }
+
+    .status {
+      min-height: 2.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--black);
+      border-radius: 999px;
+      background: var(--white);
+      box-shadow: 5px 5px 0 var(--black);
+      font-size: 0.92rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .pulse {
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 0 rgba(245, 207, 85, 0.7);
+      animation: pulse 1.6s infinite;
+    }
+
+    .magic-zone {
+      position: relative;
+      min-height: min(42rem, 70vh);
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .build-card {
+      position: absolute;
+      right: 0;
+      bottom: 8%;
+      width: min(28rem, 82vw);
+      min-height: 18rem;
+      border: 3px solid var(--black);
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: 12px 12px 0 var(--black);
+      overflow: hidden;
+      transform: rotate(2deg);
+      animation: floatCard 4s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    .browser-bar {
+      height: 2.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0 0.9rem;
+      border-bottom: 3px solid var(--black);
+      background: var(--soft);
+    }
+
+    .dot {
+      width: 0.75rem;
+      height: 0.75rem;
+      border: 2px solid var(--black);
+      border-radius: 50%;
+      background: var(--white);
+    }
+
+    .site-lines {
+      padding: 1.4rem;
+    }
+
+    .site-line {
+      height: 0.85rem;
+      margin-bottom: 0.75rem;
+      border-radius: 999px;
+      background: var(--black);
+      transform-origin: left;
+      animation: drawLine 2.8s ease-in-out infinite;
+    }
+
+    .site-line:nth-child(1) {
+      width: 70%;
+      height: 1.35rem;
+    }
+
+    .site-line:nth-child(2) {
+      width: 92%;
+      animation-delay: 0.15s;
+    }
+
+    .site-line:nth-child(3) {
+      width: 78%;
+      animation-delay: 0.3s;
+    }
+
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      margin-top: 1.2rem;
+    }
+
+    .tile {
+      aspect-ratio: 1;
+      border: 2px solid var(--black);
+      border-radius: 6px;
+      background:
+        linear-gradient(135deg, transparent 46%, var(--black) 47% 53%, transparent 54%),
+        var(--white);
+      animation: popTile 2.4s ease-in-out infinite;
+    }
+
+    .tile:nth-child(2) {
+      animation-delay: 0.22s;
+    }
+
+    .tile:nth-child(3) {
+      animation-delay: 0.44s;
+    }
+
+    .wizard {
+      position: relative;
+      width: min(24rem, 72vw);
+      height: 34rem;
+      z-index: 3;
+      transform: translateX(-7%);
+      animation: wizardBreathe 3.5s ease-in-out infinite;
+    }
+
+    .hat {
+      position: absolute;
+      top: 0.3rem;
+      left: 7.8rem;
+      width: 7.8rem;
+      height: 9.4rem;
+      background: var(--black);
+      clip-path: polygon(50% 0, 94% 100%, 6% 100%);
+      transform: rotate(-8deg);
+      filter: drop-shadow(7px 9px 0 rgba(0, 0, 0, 0.12));
+    }
+
+    .hat::after {
+      content: "";
+      position: absolute;
+      left: 2.1rem;
+      bottom: 1.6rem;
+      width: 3rem;
+      height: 0.75rem;
+      border-radius: 999px;
+      background: var(--gold);
+      transform: rotate(20deg);
+    }
+
+    .brim {
+      position: absolute;
+      top: 8.4rem;
+      left: 5.5rem;
+      width: 12.8rem;
+      height: 2rem;
+      border: 3px solid var(--black);
+      border-radius: 50%;
+      background: var(--white);
+      z-index: 2;
+      transform: rotate(-5deg);
+    }
+
+    .head {
+      position: absolute;
+      top: 8rem;
+      left: 7.8rem;
+      width: 8rem;
+      height: 8.5rem;
+      border: 3px solid var(--black);
+      border-radius: 48% 48% 45% 45%;
+      background: var(--white);
+      z-index: 1;
+      box-shadow: 6px 7px 0 var(--shadow);
+    }
+
+    .hair {
+      position: absolute;
+      top: 7.7rem;
+      left: 7.5rem;
+      width: 8.5rem;
+      height: 3.2rem;
+      border-radius: 50% 50% 25% 25%;
+      background: var(--black);
+      z-index: 2;
+      clip-path: polygon(0 0, 100% 0, 96% 66%, 83% 38%, 72% 80%, 57% 38%, 46% 83%, 32% 35%, 20% 76%, 8% 45%);
+    }
+
+    .glasses {
+      position: absolute;
+      top: 11.3rem;
+      left: 8.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      z-index: 3;
+    }
+
+    .lens {
+      width: 2.15rem;
+      height: 2.15rem;
+      border: 3px solid var(--black);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .bridge {
+      width: 0.75rem;
+      height: 3px;
+      background: var(--black);
+    }
+
+    .scar {
+      position: absolute;
+      top: 10.2rem;
+      left: 11.65rem;
+      width: 1.3rem;
+      height: 1.5rem;
+      z-index: 4;
+      transform: rotate(-8deg);
+    }
+
+    .scar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(43% 0, 72% 0, 54% 43%, 84% 43%, 25% 100%, 43% 57%, 18% 57%);
+      background: var(--black);
+    }
+
+    .smile {
+      position: absolute;
+      top: 14.3rem;
+      left: 10.4rem;
+      width: 2.7rem;
+      height: 1.2rem;
+      border-bottom: 3px solid var(--black);
+      border-radius: 0 0 50% 50%;
+      z-index: 3;
+    }
+
+    .robe {
+      position: absolute;
+      top: 15rem;
+      left: 5.5rem;
+      width: 13.2rem;
+      height: 19rem;
+      border: 3px solid var(--black);
+      border-radius: 40% 40% 8% 8%;
+      background: var(--black);
+      box-shadow: 8px 9px 0 var(--shadow);
+      z-index: 0;
+    }
+
+    .robe::before {
+      content: "";
+      position: absolute;
+      top: 0.8rem;
+      left: 50%;
+      width: 3.8rem;
+      height: 17.5rem;
+      background: var(--white);
+      clip-path: polygon(0 0, 100% 0, 68% 100%, 32% 100%);
+      transform: translateX(-50%);
+    }
+
+    .scarf {
+      position: absolute;
+      top: 15rem;
+      left: 8.2rem;
+      width: 7.4rem;
+      height: 2rem;
+      border: 3px solid var(--black);
+      border-radius: 999px;
+      background: repeating-linear-gradient(90deg, var(--gold) 0 18%, var(--black) 18% 30%);
+      z-index: 3;
+      transform: rotate(5deg);
+    }
+
+    .arm {
+      position: absolute;
+      top: 17.3rem;
+      left: 15.3rem;
+      width: 8.8rem;
+      height: 2.4rem;
+      border: 3px solid var(--black);
+      border-radius: 999px;
+      background: var(--white);
+      transform-origin: left center;
+      transform: rotate(-25deg);
+      z-index: 4;
+      animation: castSpell 1.8s ease-in-out infinite;
+    }
+
+    .wand {
+      position: absolute;
+      right: -5.8rem;
+      top: 0.7rem;
+      width: 7.2rem;
+      height: 0.35rem;
+      border-radius: 999px;
+      background: var(--black);
+      transform: rotate(-11deg);
+      transform-origin: left center;
+    }
+
+    .wand::after {
+      content: "";
+      position: absolute;
+      right: -0.35rem;
+      top: 50%;
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow:
+        0 0 18px 8px rgba(245, 207, 85, 0.95),
+        0 0 36px 16px rgba(125, 211, 255, 0.35);
+      transform: translateY(-50%);
+      animation: wandGlow 0.9s ease-in-out infinite alternate;
+    }
+
+    .bolt {
+      position: absolute;
+      width: 8rem;
+      height: 8rem;
+      opacity: 0;
+      z-index: 2;
+      filter: drop-shadow(0 0 14px rgba(245, 207, 85, 0.95));
+      animation: lightning 1.35s steps(1, end) infinite;
+    }
+
+    .bolt::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(45% 0, 70% 0, 55% 35%, 82% 35%, 30% 100%, 43% 53%, 18% 53%);
+      background: var(--black);
+    }
+
+    .bolt::after {
+      content: "";
+      position: absolute;
+      inset: 0.42rem;
+      clip-path: polygon(45% 0, 70% 0, 55% 35%, 82% 35%, 30% 100%, 43% 53%, 18% 53%);
+      background: var(--gold);
+    }
+
+    .bolt-one {
+      top: 9%;
+      right: 8%;
+      transform: rotate(18deg);
+    }
+
+    .bolt-two {
+      top: 39%;
+      right: 29%;
+      transform: scale(0.72) rotate(-14deg);
+      animation-delay: 0.42s;
+    }
+
+    .spark {
+      position: absolute;
+      width: 0.58rem;
+      height: 0.58rem;
+      border: 2px solid var(--black);
+      border-radius: 50%;
+      background: var(--white);
+      box-shadow: 0 0 0 0 rgba(245, 207, 85, 0.55);
+      animation: sparkFly 2.5s ease-in-out infinite;
+      z-index: 5;
+    }
+
+    .spark::before,
+    .spark::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 1.6rem;
+      height: 2px;
+      background: var(--black);
+      transform: translate(-50%, -50%);
+    }
+
+    .spark::after {
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+
+    .spark-one {
+      top: 28%;
+      right: 24%;
+    }
+
+    .spark-two {
+      top: 17%;
+      right: 2%;
+      animation-delay: 0.35s;
+    }
+
+    .spark-three {
+      top: 58%;
+      right: 13%;
+      animation-delay: 0.8s;
+    }
+
+    .spell-path {
+      position: absolute;
+      top: 30%;
+      right: 9%;
+      width: 26rem;
+      max-width: 65vw;
+      height: 10rem;
+      border-top: 4px dashed var(--black);
+      border-radius: 50%;
+      transform: rotate(-13deg);
+      transform-origin: right center;
+      z-index: 2;
+      animation: shimmerPath 1.7s ease-in-out infinite;
+    }
+
+    .spell-path::after {
+      content: "";
+      position: absolute;
+      right: -0.2rem;
+      top: -0.6rem;
+      width: 1.1rem;
+      height: 1.1rem;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 2px solid var(--black);
+      box-shadow: 0 0 20px rgba(125, 211, 255, 0.95);
+    }
+
+    .floor-shadow {
+      position: absolute;
+      bottom: 2rem;
+      left: 8%;
+      width: 64%;
+      height: 2rem;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.1);
+      filter: blur(8px);
+      z-index: 0;
+    }
+
+    .footer-note {
+      position: fixed;
+      left: 50%;
+      bottom: 1.2rem;
+      z-index: 10;
+      width: min(31rem, calc(100% - 2rem));
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      color: #333;
+      font-size: 0.86rem;
+      text-align: center;
+      transform: translateX(-50%);
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(245, 207, 85, 0.8);
+      }
+
+      70% {
+        box-shadow: 0 0 0 0.8rem rgba(245, 207, 85, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(245, 207, 85, 0);
+      }
+    }
+
+    @keyframes wizardBreathe {
+      0%,
+      100% {
+        transform: translateX(-7%) translateY(0);
+      }
+
+      50% {
+        transform: translateX(-7%) translateY(-0.8rem);
+      }
+    }
+
+    @keyframes castSpell {
+      0%,
+      100% {
+        transform: rotate(-25deg);
+      }
+
+      48% {
+        transform: rotate(-34deg);
+      }
+    }
+
+    @keyframes wandGlow {
+      from {
+        transform: translateY(-50%) scale(0.85);
+      }
+
+      to {
+        transform: translateY(-50%) scale(1.25);
+      }
+    }
+
+    @keyframes lightning {
+      0%,
+      22%,
+      100% {
+        opacity: 0;
+      }
+
+      9%,
+      13% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes sparkFly {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.65) rotate(0);
+        box-shadow: 0 0 0 0 rgba(245, 207, 85, 0.65);
+      }
+
+      25% {
+        opacity: 1;
+      }
+
+      70% {
+        opacity: 1;
+        box-shadow: 0 0 0 0.7rem rgba(245, 207, 85, 0);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(-10rem, 2.5rem) scale(1.2) rotate(220deg);
+      }
+    }
+
+    @keyframes shimmerPath {
+      0%,
+      100% {
+        opacity: 0.45;
+        transform: rotate(-13deg) scaleX(0.88);
+      }
+
+      50% {
+        opacity: 1;
+        transform: rotate(-13deg) scaleX(1);
+      }
+    }
+
+    @keyframes floatCard {
+      0%,
+      100% {
+        transform: rotate(2deg) translateY(0);
+      }
+
+      50% {
+        transform: rotate(1deg) translateY(-0.9rem);
+      }
+    }
+
+    @keyframes drawLine {
+      0%,
+      100% {
+        transform: scaleX(0.45);
+        opacity: 0.45;
+      }
+
+      45%,
+      75% {
+        transform: scaleX(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes popTile {
+      0%,
+      100% {
+        transform: translateY(0);
+        background-color: var(--white);
+      }
+
+      50% {
+        transform: translateY(-0.45rem);
+        background-color: rgba(245, 207, 85, 0.28);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .stage {
+        grid-template-columns: 1fr;
+        align-content: start;
+        gap: 1.5rem;
+        padding-bottom: 5.5rem;
+      }
+
+      .copy {
+        padding-top: 1rem;
+      }
+
+      h1 {
+        max-width: 9.8ch;
+      }
+
+      .magic-zone {
+        min-height: 38rem;
+        overflow: hidden;
+      }
+
+      .wizard {
+        transform: translateX(-18%) scale(0.86);
+      }
+
+      .build-card {
+        right: 0.4rem;
+        bottom: 3rem;
+        width: min(21rem, 88vw);
+      }
+
+      .spell-path {
+        right: 2%;
+        width: 18rem;
+      }
+
+      @keyframes wizardBreathe {
+        0%,
+        100% {
+          transform: translateX(-18%) scale(0.86) translateY(0);
+        }
+
+        50% {
+          transform: translateX(-18%) scale(0.86) translateY(-0.8rem);
+        }
+      }
+    }
+
+    @media (max-width: 520px) {
+      .stage {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .brand {
+        margin-bottom: 1.3rem;
+      }
+
+      .subtitle {
+        margin-top: 1rem;
+      }
+
+      .status {
+        width: 100%;
+        justify-content: center;
+        white-space: normal;
+        text-align: center;
+      }
+
+      .magic-zone {
+        min-height: 33rem;
+      }
+
+      .wizard {
+        width: 21rem;
+        height: 31rem;
+      }
+
+      .build-card {
+        min-height: 15.5rem;
+        box-shadow: 8px 8px 0 var(--black);
+      }
+
+      .footer-note {
+        border-radius: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="KINDHub website under construction">
+    <section class="copy">
+      <div class="brand" aria-label="KINDHub">
+        <span class="brand-mark">K</span>
+        KINDHub
+      </div>
+      <h1>Website in Construction</h1>
+      <p class="subtitle">
+        A little magic is happening behind the scenes. Our new experience is being built, polished, and enchanted for launch.
+      </p>
+      <div class="status-row" aria-label="Build progress">
+        <div class="status"><span class="pulse"></span> Magic build in progress</div>
+        <div class="status">Coming soon</div>
+      </div>
+    </section>
+
+    <section class="magic-zone" aria-label="Wizard casting website magic">
+      <div class="floor-shadow"></div>
+      <div class="spell-path"></div>
+      <div class="bolt bolt-one"></div>
+      <div class="bolt bolt-two"></div>
+      <div class="spark spark-one"></div>
+      <div class="spark spark-two"></div>
+      <div class="spark spark-three"></div>
+
+      <article class="build-card" aria-label="Website being created by magic">
+        <div class="browser-bar">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <div class="site-lines">
+          <div class="site-line"></div>
+          <div class="site-line"></div>
+          <div class="site-line"></div>
+          <div class="tiles">
+            <div class="tile"></div>
+            <div class="tile"></div>
+            <div class="tile"></div>
+          </div>
+        </div>
+      </article>
+
+      <div class="wizard" aria-hidden="true">
+        <div class="hat"></div>
+        <div class="brim"></div>
+        <div class="hair"></div>
+        <div class="head"></div>
+        <div class="glasses">
+          <span class="lens"></span>
+          <span class="bridge"></span>
+          <span class="lens"></span>
+        </div>
+        <div class="scar"></div>
+        <div class="smile"></div>
+        <div class="robe"></div>
+        <div class="scarf"></div>
+        <div class="arm">
+          <div class="wand"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer-note">The site is temporarily unavailable while we finish the spellwork.</div>
+</body>
+</html>
